@@ -51,7 +51,7 @@ const LoginButton = () => {
         setLoading(false);
         setLogin(true);
       }
-      // console.log(response.data.data.firstLogin);
+      console.log(response.data.data.firstLogin);
     } catch (error: any) {
       console.log("Error", error.response);
       console.log("Error", 'An error occured');

@@ -1,6 +1,6 @@
 // import "expo-router/entry"
 import React, { useEffect, useState } from "react";
-import { StyleSheet } from "react-native";
+import { StyleSheet, Text,View } from "react-native";
 import { registerRootComponent } from "expo";
 import RootNavigation from "./navigation";
 import Toast from "react-native-toast-message";
@@ -102,17 +102,12 @@ export default function App() {
         </RequestContext.Provider>
       </OnboardingContext.Provider>
       <Toast />
+      {/* <View>
+         <Text style={{ fontSize: 120, color: 'white'}}>Hello</Text>
+      </View> */}
     </>
   );
 }
 
 registerRootComponent(App);
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#fff",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-});
