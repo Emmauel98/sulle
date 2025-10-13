@@ -45,7 +45,7 @@ import ChatRoom from "@src/screens/message/ChatRoom";
 import { io } from "socket.io-client";
 import useOnboardingContext from "@src/utils/Context";
 import * as Notifications from 'expo-notifications';
-import * as Permissions from 'expo-permissions';
+// import * as Permissions from 'expo-permissions';
 import { updateCurrentUser } from "@src/api/user";
 import { navigate } from ".";
 
