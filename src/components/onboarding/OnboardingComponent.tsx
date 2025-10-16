@@ -2,6 +2,7 @@ import { View, Text, Image, TouchableOpacity, Dimensions } from "react-native";
 import NavigationCircle from "./NavigationCircle";
 import { useOnboarding } from "@src/context/onboarding";
 import images from "@src/constants/images";
+import React from "react";
 
 type propsComponent = {
   bigText: string;

@@ -45,7 +45,7 @@ import ChatRoom from "@src/screens/message/ChatRoom";
 import { io } from "socket.io-client";
 import useOnboardingContext from "@src/utils/Context";
 import * as Notifications from 'expo-notifications';
-import * as Permissions from 'expo-permissions';
+// import * as Permissions from 'expo-permissions';
 import { updateCurrentUser } from "@src/api/user";
 import { navigate } from ".";
 
@@ -239,7 +239,7 @@ const DashboardStack = () => {
         token = (
           await Notifications.getExpoPushTokenAsync()
         ).data;
-        console.log(token);
+        // console.log(token);
         await updateCurrentUser({pushNotificationsToken: token})
       } catch (e) {
         console.log(e)

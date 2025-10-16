@@ -43,7 +43,9 @@ const Login = () => {
               </View>
             </View>
             <View>
-              <Text className=" text-[#191508] py-10 text-center text-[18px] font-semibold">
+              <Text 
+              // style={{ color: 'red'}}
+              className=" text-[#191508] py-10 text-center text-[18px] font-semibold">
                 Welcome back, {"\n"} Let’s make your living experience {"\n"}{" "}
                 awesome!
               </Text>

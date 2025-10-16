@@ -12,6 +12,7 @@ import RequestContext from "./context/gateRequest";
 import ChatContext from "./context/chats";
 import io from 'socket.io-client'
 import { socketUrl } from "./utils/Base_url";
+import "../global.css";
 
 export const socket = io(socketUrl, {
   transports: ['websocket'],
