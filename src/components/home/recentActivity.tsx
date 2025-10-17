@@ -1,7 +1,10 @@
 import React from "react";
 import { StyleSheet, View, FlatList } from "react-native";
 import { ThemedText } from "@src/components/ThemedText";
-import { recentActivityArray, RecentActivityProps } from "../../screens/home/data";
+import {
+  recentActivityArray,
+  RecentActivityProps,
+} from "../../screens/home/data";
 import QuickLinks from "./quickLinks";
 import { appColors } from "@src/constants/colors";
 import Cards from "./cards";
@@ -15,19 +18,31 @@ import useOnboardingContext from "@src/utils/Context";
 interface RecentActivityPropsWithIndex {
   item: Activity;
   index: number;
-  currentUser: User | null
+  currentUser: User | null;
 }
 
-const RecentActivityItem = ({ item, index, currentUser }: RecentActivityPropsWithIndex) => {
+const RecentActivityItem = ({
+  item,
+  index,
+  currentUser,
+}: RecentActivityPropsWithIndex) => {
   const activities = currentUser?.activities || [];
-  const icon = item.activityType === ActivityType.COMPLAINT ? 'chat-question-outline' : 'unlock'
-  const iconProvider = item.activityType === ActivityType.COMPLAINT ? 'MaterialCommunityIcons' : 'AntDesign'
+  const icon =
+    item.activityType === ActivityType.COMPLAINT
+      ? "chat-question-outline"
+      : "unlock";
+  const iconProvider =
+    item.activityType === ActivityType.COMPLAINT
+      ? "MaterialCommunityIcons"
+      : "AntDesign";
   const formatString = (input: string) => {
-    const words = input.toLowerCase().split('_');
-    const capitalizedWords = words.map(word => word.charAt(0).toUpperCase() + word.slice(1));
-    return capitalizedWords.join(' ');
-  }
-  
+    const words = input.toLowerCase().split("_") || "Olamilekan";
+    const capitalizedWords = words.map(
+      (word) => word.charAt(0).toUpperCase() + word.slice(1)
+    );
+    return capitalizedWords.join(" ");
+  };
+
   return (
     <View style={styles.renderActivityItem}>
       <View
@@ -35,8 +50,7 @@ const RecentActivityItem = ({ item, index, currentUser }: RecentActivityPropsWit
           styles.renderActivityItem,
           {
             flex: 1,
-            borderBottomWidth:
-              index !== activities?.length - 1 ? 1 : undefined,
+            borderBottomWidth: index !== activities?.length - 1 ? 1 : undefined,
           },
         ]}
       >
@@ -49,21 +63,20 @@ const RecentActivityItem = ({ item, index, currentUser }: RecentActivityPropsWit
           }}
         >
           <View style={styles.iconContainer}>
-            {renderIcon(
-              icon,
-              iconProvider,
-              24,
-              appColors.iconWine
-            )}
+            {renderIcon(icon, iconProvider, 24, appColors.iconWine)}
           </View>
           <View style={{ gap: 3 }}>
-            <ThemedText type="small">{formatString(item.activityType)}</ThemedText>
-            <ThemedText type="title">{item.title}</ThemedText>
+            <ThemedText type="small">
+              {formatString(item.activityType)}
+            </ThemedText>
+            <ThemedText type="title">{item.title.length > 18 ? item.title.slice(0, 10) + '…' : item.title}</ThemedText>
           </View>
         </View>
 
         <View style={{ gap: 2 }}>
-          <ThemedText type="default">{formatTimestamp(item.createdAt)}</ThemedText>
+          <ThemedText type="default">
+            {formatTimestamp(item.createdAt)}
+          </ThemedText>
         </View>
       </View>
     </View>
@@ -78,8 +91,14 @@ const RecentActivity = () => {
     <FlatList
       data={activities}
       renderItem={({ item, index }) => (
-        <View style={{marginBottom: index === activities?.length -1 ? 30 : 0 }}>
-        <RecentActivityItem item={item} index={index} currentUser={currentUser}/>
+        <View
+          style={{ marginBottom: index === activities?.length - 1 ? 30 : 0 }}
+        >
+          <RecentActivityItem
+            item={item}
+            index={index}
+            currentUser={currentUser}
+          />
         </View>
       )}
       keyExtractor={(item) => item.title}
@@ -87,7 +106,7 @@ const RecentActivity = () => {
         <View style={{ gap: 15 }}>
           <Cards />
           <PushNotifications />
-          <QuickLinks currentUser={currentUser}/>
+          <QuickLinks currentUser={currentUser} />
 
           <ThemedText type="default" style={styles.recentActivityHeader}>
             Recent Activity
@@ -95,7 +114,7 @@ const RecentActivity = () => {
 
           {(!activities || activities.length === 0) && (
             <View style={{ marginBottom: 30 }}>
-            <EmptyState text="No recent activity yet" />
+              <EmptyState text="No recent activity yet" />
             </View>
           )}
         </View>
@@ -124,7 +143,7 @@ const styles = StyleSheet.create({
   recentActivityHeader: {
     color: appColors.lightGray,
     fontWeight: "600",
-    marginBottom: 5
+    marginBottom: 5,
   },
   iconContainer: {
     backgroundColor: appColors.iconGray,

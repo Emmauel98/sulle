@@ -1,5 +1,5 @@
 import React from "react";
-import { Text, type TextProps, StyleSheet } from "react-native";
+import { Text, View, type TextProps, StyleSheet } from "react-native";
 
 export type ThemedTextProps = TextProps & {
   type?: "default" | "title" | "small";
@@ -11,17 +11,18 @@ export function ThemedText({
   ...rest
 }: ThemedTextProps) {
   return (
-    <Text
-      style={
-        [
-        { fontFamily: "Epilogue" },
-        type === "default" ? styles.default : undefined,
-        type === "title" ? styles.title : undefined,
-        type === "small" ? styles.small : undefined,
-        style,
-      ]}
-      {...rest}
-    />
+    <View>
+      <Text
+        style={[
+          { fontFamily: "Epilogue" },
+          type === "default" ? styles.default : undefined,
+          type === "title" ? styles.title : undefined,
+          type === "small" ? styles.small : undefined,
+          style,
+        ]}
+        {...rest}
+      />
+    </View>
   );
 }
 
@@ -37,6 +38,5 @@ const styles = StyleSheet.create({
   small: {
     fontSize: 12,
     fontWeight: "500",
-
   },
 });

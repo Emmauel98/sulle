@@ -1,6 +1,5 @@
 import {
   View,
-  ScrollView,
   Text,
   ActivityIndicator,
   FlatList,
@@ -10,21 +9,9 @@ import Constant from "./Constant";
 import Button from "./Button";
 import { getGateRequests } from "@src/api/gateRequest";
 import { useRequestContext } from "@src/context/gateRequest";
+import { accessLogs, AccessLog } from "@src/constants/data";
 
-interface AccessLog {
-  id: string;
-  firstName: string;
-  lastName: string;
-  phoneNumber: string;
-  accessCode: string;
-  location: string;
-  accessType: string;
-  security: string | null;
-  frequentVisitor: boolean;
-  status: string;
-  createdAt: string;
-  updatedAt: string;
-}
+
 const All = () => {
   const [requests, setRequest] = useState<AccessLog[]>([]);
 
@@ -41,21 +28,24 @@ const All = () => {
     setIsLoading(true);
 
     try {
-      const pagination = `?page=${page}&limit=10`;
-      console.log(pagination);
-      const data = await getGateRequests(pagination);
-      // setRequest(data.accessLogs);
+      setTimeout(() => {
+        setRequest(accessLogs);
+      }, 1000);
+      // const pagination = `?page=${page}&limit=10`;
+      // console.log(pagination);
+      // const data = await getGateRequests(pagination);
+      // // setRequest(data.accessLogs);
 
-      console.log(data.accessLogs);
-      if (data.accessLogs.length > 0) {
-        setRequest((prevData) => [...prevData, ...data.accessLogs]);
-        setPageNumber(data.pagination.currentPage + 1);
-        setTotalPages(data.pagination.totalPages);
-      }
+      // console.log(data.accessLogs);
+      // if (data.accessLogs.length > 0) {
+      //   setRequest((prevData) => [...prevData, ...data.accessLogs]);
+      //   setPageNumber(data.pagination.currentPage + 1);
+      //   setTotalPages(data.pagination.totalPages);
+      // }
 
-      if (data.pagination.currentPage >= data.pagination.totalPages) {
-        setHasMore(false);
-      }
+      // if (data.pagination.currentPage >= data.pagination.totalPages) {
+      //   setHasMore(false);
+      // }
     } catch (error) {
       // Alert.alert(
       //   "An Error ocurred. Failed to fetch user transaction." + error
@@ -80,7 +70,7 @@ const All = () => {
   };
 
   return (
-    <View className="flex-1" >
+    <View className="flex-1">
       <View className="relative h-screen flex-1">
         {!requests.length && (
           <View
@@ -94,46 +84,30 @@ const All = () => {
             <Text style={{ fontWeight: "700" }}>No requests yet</Text>
           </View>
         )}
-        {
-          requests.length > 0 && (
-            <FlatList
-              className=" p-5 mx-5  px-5 bg-white rounded-xl"
-              data={requests}
-              renderItem={({ item }) => (
-                <Constant
-                  key={item.id}
-                  firstName={item.firstName}
-                  lastName={item.lastName}
-                  status={item.status}
-                  createdAt={item.createdAt}
-                  code={item.accessCode}
-                />
-              )}
-              keyExtractor={(item, index) => index.toString()}
-              onEndReached={() => {
-                if (pageNumber <= totalPages) {
-                  getAccess_logs(pageNumber);
-                }
-              }}
-              onEndReachedThreshold={0.5}
-              ListFooterComponent={renderFooter}
-            />
-          )
-          // requests.map((data) => {
-          //   const { id, firstName, lastName, createdAt, accessCode, status } =
-          //     data;
-          //   return (
-          //     <Constant
-          //       key={id}
-          //       firstName={firstName}
-          //       lastName={lastName}
-          //       status={status}
-          //       createdAt={createdAt}
-          //       code={accessCode}
-          //     />
-          //   );
-          // })
-        }
+        {requests.length > 0 && (
+          <FlatList
+            className=" p-5 mx-5  px-5 bg-white rounded-xl"
+            data={requests}
+            renderItem={({ item }) => (
+              <Constant
+                key={item.id}
+                firstName={item.firstName}
+                lastName={item.lastName}
+                status={item.status}
+                createdAt={item.createdAt}
+                code={item.accessCode}
+              />
+            )}
+            keyExtractor={(item, index) => index.toString()}
+            onEndReached={() => {
+              if (pageNumber <= totalPages) {
+                getAccess_logs(pageNumber);
+              }
+            }}
+            onEndReachedThreshold={0.5}
+            ListFooterComponent={renderFooter}
+          />
+        )}
         <View className=" fixed bottom-[-30%]">
           <Button />
         </View>

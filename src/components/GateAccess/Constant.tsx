@@ -1,12 +1,5 @@
 import { View, Text, Image, StyleSheet, TouchableOpacity } from "react-native";
-import React, { useRef } from "react";
-import { string } from "prop-types";
-import { ImageProps } from "react-native";
-import { Modalize } from "react-native-modalize";
-import CustomModal from "../CustomModal";
-import { AntDesign } from "@expo/vector-icons";
-import { ThemedText } from "../ThemedText";
-import ChatModal from "@src/screens/modals/messages/chat";
+import React from "react";
 import { appColors } from "@src/constants/colors";
 
 export type GateAccessDataProps = {
@@ -23,7 +16,8 @@ const Constant = ({
   createdAt,
   code,
 }: GateAccessDataProps) => {
-  const initials = `${firstName?.charAt(0)}${lastName?.charAt(0)}`;
+  // const initials = `${firstName?.charAt(0)}${lastName?.charAt(0)}`;
+  const initials = `Ola`;
   const formatDate = (timestamp: any) => {
     const date = new Date(timestamp);
     const options = { day: '2-digit', month: 'short', year: 'numeric' };

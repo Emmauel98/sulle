@@ -1,9 +1,5 @@
 import React, { useState } from "react";
-import {
-  StyleSheet,
-  TextInput,
-  View,
-} from "react-native";
+import { StyleSheet, TextInput, View } from "react-native";
 import { ThemedText } from "@src/components/ThemedText";
 import { appColors } from "@src/constants/colors";
 import CustomButton from "@src/components/CustomButton";
@@ -12,7 +8,7 @@ import Toast from "react-native-toast-message";
 import Pay from "./paystackWebView";
 import useOnboardingContext from "@src/utils/Context";
 
-export const FundWalletModal = ({close}: {close: ()=> void}) => {
+export const FundWalletModal = ({ close }: { close: () => void }) => {
   const [loading, setLoading] = useState(false);
   const [amount, setAmount] = useState("");
   const [ref, setRef] = useState("");
@@ -22,21 +18,23 @@ export const FundWalletModal = ({close}: {close: ()=> void}) => {
   const clickBtn = async () => {
     try {
       setLoading(true);
-      const url = `/transaction/initialize`;
-      const payload = { amount: Number(amount), email: currentUser?.email };
-      const response = await axios.post(url, payload);
-      const authUrl = response?.data?.data?.authorization_url;
-      const reference = response?.data?.data?.reference
-      setRef(reference)
-      if (authUrl) {
-        setAuthorizationUrl(authUrl);
-      } else {
-        Toast.show({
-          type: "error",
-          text1: "Error",
-          text2: "Failed to retrieve authorization URL.",
-        });
-      }
+      // const url = `/transaction/initialize`;
+      // const payload = { amount: Number(amount), email: currentUser?.email };
+      // const response = await axios.post(url, payload);
+      // const authUrl = response?.data?.data?.authorization_url;
+      // const reference = response?.data?.data?.reference;
+      // setRef(reference);
+      // if (authUrl) {
+      //   setAuthorizationUrl(authUrl);
+      // } else {
+      //   Toast.show({
+      //     type: "error",
+      //     text1: "Error",
+      //     text2: "Failed to retrieve authorization URL.",
+      //   });
+      // }
+      setRef('RefId');
+      setAuthorizationUrl('https://');
     } catch (error: any) {
       Toast.show({
         type: "error",
@@ -50,7 +48,7 @@ export const FundWalletModal = ({close}: {close: ()=> void}) => {
 
   const handleChange = (value: string) => {
     // Remove any commas before updating the state
-    const rawValue = value.replace(/,/g, '');
+    const rawValue = value.replace(/,/g, "");
 
     // Only allow numeric values
     if (!isNaN(Number(rawValue))) {
@@ -60,14 +58,14 @@ export const FundWalletModal = ({close}: {close: ()=> void}) => {
 
   const formatAmount = (value: string) => {
     // Add commas to the number
-    return value ? Number(value).toLocaleString('en-US') : '';
+    return value ? Number(value).toLocaleString("en-US") : "";
   };
 
   if (authorizationUrl) {
     return (
       <Pay
-      close={close}
-        amount={Number(amount)} 
+        close={close}
+        amount={Number(amount)}
         payStackKey="pk_test_bbfd7557d09d937608350e54c02212beeb7c0cfd"
         reference={ref}
       />
@@ -78,26 +76,26 @@ export const FundWalletModal = ({close}: {close: ()=> void}) => {
     <View style={styles.container}>
       <View style={{ gap: 20 }}>
         <View style={{ gap: 10 }}>
-        <ThemedText type="title" style={{ color: appColors.deepGray }}>
-        Enter an Amount
-      </ThemedText>
-        <TextInput
-          keyboardType="numeric"
-          placeholder="Amount"
-          placeholderTextColor={appColors.lightGray}
-          inputMode="numeric"
-          style={[styles.input]}
-          spellCheck
-          value={formatAmount(amount)}
-          onChangeText={handleChange}
-        />
+          <ThemedText type="title" style={{ color: appColors.deepGray }}>
+            Enter an Amount
+          </ThemedText>
+          <TextInput
+            keyboardType="numeric"
+            placeholder="Amount"
+            placeholderTextColor={appColors.lightGray}
+            inputMode="numeric"
+            style={[styles.input]}
+            spellCheck
+            value={formatAmount(amount)}
+            onChangeText={handleChange}
+          />
         </View>
-        <CustomButton 
+        <CustomButton
           value={"Fund"}
-          buttonStyle={styles.buttonStyle} 
+          buttonStyle={styles.buttonStyle}
           onPress={clickBtn}
           isLoading={loading}
-          disable={(!amount|| Number(amount) < 100) ? true : false}
+          disable={!amount || Number(amount) < 100 ? true : false}
         />
       </View>
     </View>
@@ -126,8 +124,8 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     padding: 10,
   },
-  buttonStyle:{
-    marginVertical: 30
-  }
+  buttonStyle: {
+    marginVertical: 30,
+  },
 });
 export default FundWalletModal;

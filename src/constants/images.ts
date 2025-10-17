@@ -11,7 +11,7 @@ const images = {
     illustration: require("@src/assets/icons/boyIluustration.png"),
     eyeOpen: require("@src/assets/icons/view.png"),
     eyeClosed: require("@src/assets/icons/hide.png"),
-    logo: require("@src/assets/icons/LoadWayLogoDarkWordmark.png"),
+    logo: require("@src/assets/icons/sulleLogo.jpeg"),
     group: require("@src/assets/icons/Group.png"),
     group_one: require("@src/assets/icons/Group-1.png"),
     group_two: require("@src/assets/icons/Group-2.png"),

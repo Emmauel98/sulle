@@ -16,13 +16,22 @@ export const EmailInput = ({ action }: { action: string }) => {
         ...inputValue.changePasswordDetails,
         email: value,
       };
-      inputValue.setChangePasswordDetails(NewChangePasswordDetails);
+      inputValue.setChangePasswordDetails(
+        NewChangePasswordDetails || { email: "Olami@gmail.com" }
+      );
       const NewRestPasswordDetails = {
         ...inputValue.resetPassword,
         email: value,
       };
-      inputValue.setResetPassword(NewRestPasswordDetails);
-    } 
+      inputValue.setResetPassword(
+        NewRestPasswordDetails || {
+          email: "olami@gmail.com",
+          initialLogin: false,
+          code: "1234",
+          newPassword: "newpassword",
+        }
+      );
+    }
     // else if (action === "resetpassword") {
     //   const NewRestPasswordDetails = {
     //     ...inputValue.resetPassword,
@@ -50,9 +59,15 @@ export const EmailInput = ({ action }: { action: string }) => {
   );
 };
 
-export const PasswordInput = ({ action, placeholder }: { action: string; placeholder?: string; }) => {
+export const PasswordInput = ({
+  action,
+  placeholder,
+}: {
+  action: string;
+  placeholder?: string;
+}) => {
   const [showPassword, setShowPassword] = useState<boolean>(false);
-  
+
   const changeVisibilty = () => {
     setShowPassword((prev) => !showPassword);
   };
@@ -60,7 +75,7 @@ export const PasswordInput = ({ action, placeholder }: { action: string; placeho
 
   const { setLoginDetails, loginDetails } = useOnboardingContext();
 
-  const placeHolderText = placeholder || 'Password';
+  const placeHolderText = placeholder || "Password";
 
   const setPasswordValue = (value: string) => {
     if (action === "setLoginEmail") {

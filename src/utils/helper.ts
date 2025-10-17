@@ -22,7 +22,7 @@ export const formatNarration = (input: string): string => {
     return "";
   }
   // Split the string based on camel case pattern or uppercase letters
-  const formatted = input.replace(/([a-z])([A-Z])/g, "$1 $2");
+  const formatted = input.replace(/([a-z])([A-Z])/g, "$1 $2") || 'Unknown';
 
   // Capitalize each word in the split string
   return formatted

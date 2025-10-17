@@ -19,7 +19,7 @@ export type FrequentVisitProps = {
 const FrequentVisit = ({ data, setSelectedFrequent }: FrequentVisitProps) => {
   const renderItem = ({ item }: { item: FrequentRequestDataType }) => {
     const { firstName, lastName, phoneNumber } = item;
-    const initials = `${firstName?.charAt(0)}${lastName?.charAt(0)}`;
+    const initials = `${firstName?.charAt(0)}${lastName?.charAt(0)}` || "Ola";
     return (
       <TouchableOpacity onPress={() => setSelectedFrequent({firstName, lastName, phoneNumber})}
         className=" bg-white shadow-sm w-[32vw] flex 

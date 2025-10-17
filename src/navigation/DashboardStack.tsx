@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
+  Alert,
   Platform,
   StyleSheet,
-  TouchableOpacity,
   useWindowDimensions,
   View,
 } from "react-native";
@@ -11,8 +11,8 @@ import { createStackNavigator } from "@react-navigation/stack";
 import { Ionicons, Entypo, Octicons, FontAwesome } from "@expo/vector-icons";
 import { Host } from "react-native-portalize";
 import { appColors } from "../constants/colors";
-import * as Device from 'expo-device';
-import Constants from 'expo-constants';
+import * as Device from "expo-device";
+import * as Notifications from "expo-notifications";
 
 import {
   CancelEdit,
@@ -20,13 +20,13 @@ import {
   SaveEditedChanges,
   UserImage,
 } from "@src/components/account/utils";
+
 import Home from "@src/screens/home";
 import Bills from "../screens/bills";
 import Messages from "../screens/message";
 import Profile from "../screens/profile";
 import Emergency from "../screens/emergency";
 import GateAccess from "../screens/gateAccess";
-// import HouseBill from "@src/screens/bills/HouseBill";
 import PaymentHistory from "@src/screens/bills/PaymentHistory";
 import UserManagement from "@src/screens/userManagement";
 import Account from "@src/screens/account";
@@ -38,28 +38,15 @@ import Security from "@src/components/settings/security";
 import AppPreference from "@src/components/settings/appPreference";
 import Support from "@src/components/settings/support";
 import NewRequest from "@src/screens/NewRequest";
-import { renderIcon } from "@src/components/common/renderIcon";
 import UserNotifications from "@src/screens/notifications";
 import EmergencyUI from "../screens/emergency";
 import ChatRoom from "@src/screens/message/ChatRoom";
-import { io } from "socket.io-client";
-import useOnboardingContext from "@src/utils/Context";
-import * as Notifications from 'expo-notifications';
-// import * as Permissions from 'expo-permissions';
 import { updateCurrentUser } from "@src/api/user";
 import { navigate } from ".";
+import { renderIcon } from "@src/components/common/renderIcon";
 
 const Tab = createBottomTabNavigator();
 const Stack = createStackNavigator();
-
-export type BillsStackParamList = {
-  HouseBill: any;
-  PaymentHistory: any;
-};
-
-export type NewRequestStackParamList = {
-  newrequest: any;
-};
 
 const CustomTabIcon = ({
   children,
@@ -67,209 +54,206 @@ const CustomTabIcon = ({
 }: {
   active: boolean;
   children: React.ReactNode;
-}) => {
-  return (
-    <View
-      style={[
-        styles.iconContainer,
-        { backgroundColor: active ? appColors.orange : appColors.white },
-      ]}
+}) => (
+  <View
+    style={[
+      styles.iconContainer,
+      { backgroundColor: active ? appColors.orange : appColors.white },
+    ]}
+  >
+    {children}
+  </View>
+);
+
+const TabNavigation = () => (
+  <Host>
+    <Tab.Navigator
+      screenOptions={{
+        tabBarActiveTintColor: appColors.white,
+        tabBarLabel: () => null,
+        tabBarStyle: styles.tabBarStyles,
+        headerTitleAlign: "center",
+      }}
     >
-      {children}
-    </View>
-  );
-};
-
-const TabNavigation = () => {
-  return (
-    <Host>
-      <Tab.Navigator
-        screenOptions={{
-          tabBarActiveTintColor: appColors.white,
-          tabBarLabel: () => null,
-          tabBarStyle: styles.tabBarStyles,
-          headerTitleAlign: "center",
+      <Tab.Screen
+        options={{
+          headerShown: false,
+          tabBarIcon: ({ size, color, focused }) => (
+            <CustomTabIcon active={focused}>
+              <Entypo name="home" size={size} color={color} />
+            </CustomTabIcon>
+          ),
         }}
-      >
-        <Tab.Screen
-          options={{
-            headerShown: false,
-            tabBarIcon: ({ size, color, focused }) => (
-              <CustomTabIcon active={focused}>
-                <Entypo name="home" size={size} color={color} />
-              </CustomTabIcon>
-            ),
-          }}
-          name="Home"
-          component={Home}
-        />
-        <Tab.Screen
-          options={{
-            tabBarIcon: ({ size, color, focused }) => (
-              <CustomTabIcon active={focused}>
-                <Octicons name="credit-card" size={size} color={color} />
-              </CustomTabIcon>
-            ),
-            headerTitleAlign: "center",
-          }}
-          name="Bills"
-          component={Bills}
-        />
-        <Tab.Screen
-          options={{
-            tabBarIcon: ({ size, color, focused }) => (
-              <CustomTabIcon active={focused}>
-                <Ionicons
-                  name="chatbubble-ellipses"
-                  size={size}
-                  color={color}
-                />
-              </CustomTabIcon>
-            ),
-          }}
-          name="Message"
-          component={Messages}
-        />
-        <Tab.Screen
-          options={{
-            tabBarIcon: ({ size, color, focused }) => (
-              <CustomTabIcon active={focused}>
-                <FontAwesome name="user" size={size} color={color} />
-              </CustomTabIcon>
-            ),
-          }}
-          name="Profile"
-          component={Profile}
-        />
-      </Tab.Navigator>
-    </Host>
-  );
-};
-
-// export const socket = io('http://192.168.1.4:3007', {
-//   transports: ['websocket'],
-// });
+        name="Home"
+        component={Home}
+      />
+      <Tab.Screen
+        options={{
+          tabBarIcon: ({ size, color, focused }) => (
+            <CustomTabIcon active={focused}>
+              <Octicons name="credit-card" size={size} color={color} />
+            </CustomTabIcon>
+          ),
+        }}
+        name="Bills"
+        component={Bills}
+      />
+      <Tab.Screen
+        options={{
+          tabBarIcon: ({ size, color, focused }) => (
+            <CustomTabIcon active={focused}>
+              <Ionicons name="chatbubble-ellipses" size={size} color={color} />
+            </CustomTabIcon>
+          ),
+        }}
+        name="Message"
+        component={Messages}
+      />
+      <Tab.Screen
+        options={{
+          tabBarIcon: ({ size, color, focused }) => (
+            <CustomTabIcon active={focused}>
+              <FontAwesome name="user" size={size} color={color} />
+            </CustomTabIcon>
+          ),
+        }}
+        name="Profile"
+        component={Profile}
+      />
+    </Tab.Navigator>
+  </Host>
+);
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
-    shouldShowAlert: true,
     shouldPlaySound: false,
-    shouldSetBadge: true,
+    shouldSetBadge: false,
+    shouldShowBanner: true,
+    shouldShowList: true,
   }),
 });
 
+// Notifications.setNotificationHandler({
+//   handleNotification: async () => ({
+//     shouldShowAlert: true,
+//     shouldPlaySound: false,
+//     shouldSetBadge: true,
+//   }),
+// });
 
 const DashboardStack = () => {
   const { height } = useWindowDimensions();
-  const [notification, setNotification] = useState<Notifications.Notification | undefined>(
-    undefined
-  );
-  const notificationListener = useRef<Notifications.Subscription>();
-  const responseListener = useRef<Notifications.Subscription>();
+  const [notification, setNotification] =
+    useState<Notifications.Notification | null>(null);
+  const notificationListener = useRef<Notifications.Subscription | null>(null);
+  const responseListener = useRef<Notifications.Subscription | null>(null);
 
   useEffect(() => {
-    registerForPushNotificationsAsync()
-    notificationListener.current = Notifications.addNotificationReceivedListener(notification => {
-      setNotification(notification);
-    });
+    let mounted = true;
 
-    responseListener.current = Notifications.addNotificationResponseReceivedListener(response => {
-      if(response.notification.request.content.title === 'New Message'){
-        navigate('ChatRoom', {chatId: response.notification.request.content.data.chatId, recipientId: response.notification.request.content.data.recipientId})
-      }else if(response.notification.request.content.title === 'Alert'){
-        navigate('UserNotifications', {alert:true, item: response.notification.request.content.data})
-      }else if(response.notification.request.content.title === 'Complaint'){
-        navigate('Message', {complaint:true, item: response.notification.request.content.data})
-      }
-      else{
-        navigate('UserNotifications', {})
-      }
-    });
+    const setupNotifications = async () => {
+      await registerForPushNotificationsAsync();
+
+      notificationListener.current =
+        Notifications.addNotificationReceivedListener((notif) => {
+          if (mounted) setNotification(notif);
+        });
+
+      responseListener.current =
+        Notifications.addNotificationResponseReceivedListener((response) => {
+          const title = response.notification?.request?.content?.title;
+          const data = response.notification?.request?.content?.data || {};
+
+          if (!title) return;
+
+          switch (title) {
+            case "New Message":
+              navigate("ChatRoom", {
+                chatId: data.chatId,
+                recipientId: data.recipientId,
+              });
+              break;
+            case "Alert":
+              navigate("UserNotifications", { alert: true, item: data });
+              break;
+            case "Complaint":
+              navigate("Message", { complaint: true, item: data });
+              break;
+            default:
+              navigate("UserNotifications", {});
+          }
+        });
+    };
+
+    setupNotifications();
 
     return () => {
-      notificationListener.current &&
-        Notifications.removeNotificationSubscription(notificationListener.current);
-      responseListener.current &&
-        Notifications.removeNotificationSubscription(responseListener.current);
+      mounted = false;
+      if (notificationListener.current) {
+        // Notifications.removeNotificationSubscription(notificationListener.current);
+        Alert.alert("zreturn a message");
+      }
+      if (responseListener.current) {
+        // Notifications.removeNotificationSubscription(responseListener.current);
+        Alert.alert("zreturn a message");
+      }
     };
   }, []);
 
-  // const {currentUser} = useOnboardingContext()
-
-  // useEffect(() => {
-  //   // Connect to the socket
-  //   if(currentUser){
-  //     socket.connect();
-
-  //     // Optionally, listen for a connection event
-  //     socket.on('connect', () => {
-  //       console.log('Connected to WebSocket server:', socket.id);
-  //       socket.emit('identify', currentUser?.id)
-  //     });
-  
-  //     return () => {
-  //       // Clean up the socket connection when the app is closed
-  //       socket.disconnect();
-  //     };
-  //   }
-  // }, [currentUser?.id]);
   async function registerForPushNotificationsAsync() {
-    let token;
-  
-    if (Platform.OS === 'android') {
-      await Notifications.setNotificationChannelAsync('default', {
-        name: 'default',
-        importance: Notifications.AndroidImportance.MAX,
-        vibrationPattern: [0, 250, 250, 250],
-        lightColor: '#FF231F7C',
-      });
-    }
-  
-    if (Device.isDevice) {
-      const { status: existingStatus } = await Notifications.getPermissionsAsync();
+    try {
+      if (Platform.OS === "android") {
+        await Notifications.setNotificationChannelAsync("default", {
+          name: "default",
+          importance: Notifications.AndroidImportance.MAX,
+          vibrationPattern: [0, 250, 250, 250],
+          lightColor: "#FF231F7C",
+        });
+      }
+
+      if (!Device.isDevice) {
+        console.log("Must use physical device for Push Notifications");
+        return;
+      }
+
+      const { status: existingStatus } =
+        await Notifications.getPermissionsAsync();
       let finalStatus = existingStatus;
-      if (existingStatus !== 'granted') {
+      if (existingStatus !== "granted") {
         const { status } = await Notifications.requestPermissionsAsync();
         finalStatus = status;
       }
-      if (finalStatus !== 'granted') {
+
+      if (finalStatus !== "granted") {
+        console.warn("Notification permissions not granted");
         return;
       }
-      try {
-        token = (
-          await Notifications.getExpoPushTokenAsync()
-        ).data;
-        // console.log(token);
-        await updateCurrentUser({pushNotificationsToken: token})
-      } catch (e) {
-        console.log(e)
-        return;
-      }
-    } else {
-      console.log('Must use physical device for Push Notifications');
-      return
+
+      const token = (await Notifications.getExpoPushTokenAsync()).data;
+      await updateCurrentUser({ pushNotificationsToken: token });
+      return token;
+    } catch (err) {
+      console.error("Error registering for notifications:", err);
+      return;
     }
-  
-    return token;
   }
- 
+
   return (
     <Host>
       <Stack.Navigator>
         <Stack.Screen
           name="Main"
           component={TabNavigation}
-          options={{ headerShown: false, title: "" }}
+          options={{ headerShown: false }}
         />
 
+        {/* All other screens */}
         <Stack.Group screenOptions={{ headerTitleAlign: "center" }}>
           <Stack.Screen
             name="Emergency"
             component={EmergencyUI}
             options={{
               title: "Emergency",
-              headerTitleAlign: "center",
-              headerBackTitleVisible: false,
               headerTintColor: appColors.black,
             }}
           />
@@ -279,8 +263,6 @@ const DashboardStack = () => {
             component={ChatRoom}
             options={{
               title: "Chat",
-              headerTitleAlign: "center",
-              headerBackTitleVisible: false,
               headerTintColor: appColors.black,
             }}
           />
@@ -290,39 +272,19 @@ const DashboardStack = () => {
             component={GateAccess}
             options={{
               title: "Gate Access",
-              headerTitleAlign: "center",
-              headerBackTitleVisible: false,
               headerTintColor: appColors.black,
-              // headerRight: () => (
-              //   <TouchableOpacity
-              //     onPress={() => {}} // Should be removed or edited.
-              //     style={{ marginRight: 15 }}
-              //   >
-              //     {renderIcon(
-              //       "filter-variant",
-              //       "MaterialCommunityIcons",
-              //       28,
-              //       appColors.black
-              //     )}
-              //   </TouchableOpacity>
-              // ),
             }}
           />
+
           <Stack.Screen
             name="newrequest"
             component={NewRequest}
             options={{
               title: "New Request",
-              headerTitleAlign: "center",
-              headerBackTitleVisible: false,
               headerTintColor: appColors.black,
             }}
           />
-          {/* <Stack.Screen
-          name="HouseBill"
-          component={HouseBill}
-          options={{ title: "Housing  bills", headerTitleAlign: 'center' }}
-        /> */}
+
           <Stack.Screen
             name="PaymentHistory"
             component={PaymentHistory}
@@ -359,16 +321,12 @@ const DashboardStack = () => {
           <Stack.Screen
             name="UserManagement"
             component={UserManagement}
-            options={{ title: "UserManagement" }}
+            options={{ title: "User Management" }}
           />
 
           {/* PROFILE SETTINGS */}
           <Stack.Group>
-            <Stack.Screen
-              name="Settings"
-              component={Settings}
-              options={{ title: "Settings" }}
-            />
+            <Stack.Screen name="Settings" component={Settings} />
             <Stack.Screen
               name="Notifications"
               component={NotificationsPreferences}
@@ -417,7 +375,6 @@ const styles = StyleSheet.create({
   iconContainer: {
     width: 50,
     height: 50,
-    backgroundColor: appColors.orange,
     borderRadius: 50,
     padding: 12,
     justifyContent: "center",

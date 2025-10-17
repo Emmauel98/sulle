@@ -1,4 +1,6 @@
 // import "expo-router/entry"
+import { LogBox } from "react-native";
+
 import React, { useEffect, useState } from "react";
 import { StyleSheet, Text,View } from "react-native";
 import { registerRootComponent } from "expo";
@@ -12,7 +14,16 @@ import RequestContext from "./context/gateRequest";
 import ChatContext from "./context/chats";
 import io from 'socket.io-client'
 import { socketUrl } from "./utils/Base_url";
+import { alertNotificationsDummyData, generalNotificationsDummyData } from "@src/constants/data";
 import "../global.css";
+
+LogBox.ignoreLogs([]); // show all logs, disable suppression
+ErrorUtils.setGlobalHandler((error, isFatal) => {
+  console.log("🔥 Global error:", error);
+  if (isFatal) {
+    alert(`Fatal error: ${error.message}`);
+  }
+});
 
 export const socket = io(socketUrl, {
   transports: ['websocket'],
@@ -28,8 +39,8 @@ export default function App() {
   const [refetch, setRefetch] = useState<any>(false);
   const [bills, setBills] = useState<any>([]);
   const [chats, setChats] = useState<any>([]);
-  const [generalNotifications, setGeneralNotifications] = useState<any>([]);
-  const [alertNotifications, setAlertNotifications] = useState<any>([]);
+  const [generalNotifications, setGeneralNotifications] = useState<any[]>(generalNotificationsDummyData);
+  const [alertNotifications, setAlertNotifications] = useState<any[]>(alertNotificationsDummyData);
   const [messages, setMessages] = useState<any>([]);
   const [loginDetails, setLoginDetails] = useState<{
     email: string;

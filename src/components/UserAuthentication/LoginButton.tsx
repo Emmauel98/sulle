@@ -10,6 +10,7 @@ import Toast from "react-native-toast-message";
 import { BaseUrl } from "@src/utils/Base_url";
 import { LoginUser } from "@src/utils/APIRoutes";
 import { getCurrentUser } from "@src/api/user";
+import { dummyUser } from "@src/models/User";
 
 const LoginButton = () => {
   const navigation =
@@ -34,24 +35,29 @@ const LoginButton = () => {
         setLoading(false);
         return console.log("Show error screen");
       }
-      const url = `${BaseUrl}${LoginUser}`;
-      const payload = loginDetails;
-      const response = await axios.post(url, payload);
-      await AsyncStorage.setItem(
-        "accessToken",
-        response.data?.data?.accessToken
-      );
-      const validateLogin = response.data?.data?.firstLogin;
-      const currentUser = await getCurrentUser();
-      setCurrentUser(currentUser);
-      if (validateLogin) {
+      setTimeout(()=>{
         setLoading(false);
+        setCurrentUser(dummyUser);
         navigation.navigate("updatepassword");
-      } else {
-        setLoading(false);
-        setLogin(true);
-      }
-      console.log(response.data.data.firstLogin);
+      }, 1000)
+      // const url = `${BaseUrl}${LoginUser}`;
+      // const payload = loginDetails;
+      // const response = await axios.post(url, payload);
+      // await AsyncStorage.setItem(
+      //   "accessToken",
+      //   response.data?.data?.accessToken
+      // );
+      // const validateLogin = response.data?.data?.firstLogin;
+      // const currentUser = await getCurrentUser();
+      // setCurrentUser(currentUser);
+      // if (validateLogin) {
+      //   setLoading(false);
+      //   navigation.navigate("updatepassword");
+      // } else {
+      //   setLoading(false);
+      //   setLogin(true);
+      // }
+      // console.log(response.data.data.firstLogin);
     } catch (error: any) {
       console.log("Error", error.response);
       console.log("Error", 'An error occured');

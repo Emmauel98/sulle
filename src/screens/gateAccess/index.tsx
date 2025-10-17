@@ -10,7 +10,7 @@ import { useFocusEffect } from "@react-navigation/native";
 
 
 
-const Tab = createMaterialTopTabNavigator();
+const Tab = createMaterialTopTabNavigator()
 
 const CustomTabLabel = ({
   children,

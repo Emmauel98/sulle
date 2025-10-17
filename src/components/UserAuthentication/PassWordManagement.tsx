@@ -75,7 +75,10 @@ const PassWordManagement = ({
             </View>
           </View> */}
           <View className=" my-2">
-            <PasswordInput action="resetpassword" placeholder="Confirm Password" />
+            <PasswordInput
+              action="resetpassword"
+              placeholder="Confirm Password"
+            />
           </View>
           <View className=" flex-row mt-10">
             <ForgotPasswordBtn

@@ -62,7 +62,8 @@ const EmergencyUI = () => {
                 type="title"
                 style={{ color: focused ? appColors.orange : appColors.black }}
               >
-                Emergency Contact
+                {/* Emergency Contact */}
+                Contact
               </ThemedText>
             </CustomTabLabel>
           ),
@@ -98,7 +99,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     flex: 1,
-    width: 189,
+    width: 179,
     borderRadius: 8,
     padding: 6,
     paddingVertical: 9,

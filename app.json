@@ -1,10 +1,10 @@
 {
   "expo": {
-    "name": "Loadway-mobile",
-    "slug": "Loadway-mobile",
+    "name": "Sulle-mobile",
+    "slug": "Sulle-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./src/assets/icon.png",
+    "icon": "./src/assets/icons/sulleLogo.jpeg",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {

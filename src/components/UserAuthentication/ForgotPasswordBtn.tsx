@@ -39,24 +39,25 @@ const ForgotPasswordBtn = ({
 
   const handleSendEmail = async () => {
     try {
-      if (!inputValue.changePasswordDetails.email) {
-        return Toast.show({
-          type: "error",
-          text1: "Error",
-          text2: "Enter email",
-        });
-      }
-      const url = `${BaseUrl}${requestPasswordChange}`;
-      const payload = inputValue.changePasswordDetails;
-      const response = await axios.post(url, payload);
-      if (response.data.success) {
-        closeModal();
-        navigateTo("forgotpassword");
-      } else {
-        console.log("An error occurred");
-      }
+      // if (!inputValue.changePasswordDetails.email) {
+      //   return Toast.show({
+      //     type: "error",
+      //     text1: "Error",
+      //     text2: "Enter email",
+      //   });
+      // }
+      // const url = `${BaseUrl}${requestPasswordChange}`;
+      // const payload = inputValue.changePasswordDetails;
+      // const response = await axios.post(url, payload);
+      // if (response.data.success) {
+      //   closeModal();
+      //   navigateTo("forgotpassword");
+      // } else {
+      //   console.log("An error occurred");
+      // }
+      navigateTo("forgotpassword");
     } catch (error) {
-      console.log(inputValue.changePasswordDetails.email)
+      console.log(inputValue.changePasswordDetails.email);
       console.error("Error sending email:", error);
       Toast.show({
         type: "error",
@@ -70,21 +71,22 @@ const ForgotPasswordBtn = ({
 
   const handleResetPassword = async (initialLogin = false) => {
     try {
-      const url = `${BaseUrl}${ChangePassword}`;
-      const payload = inputValue.resetPassword;
-      console.log(payload)
-      const response = await axios.patch(url, {
-        ...payload,
-        email: currentUser?.email,
-        initialLogin,
-      });
-      if (response.data.success) {
-        setLogin(true);
-      } else {
-        console.log("An error occurred");
-      }
+      // const url = `${BaseUrl}${ChangePassword}`;
+      // const payload = inputValue.resetPassword;
+      // console.log(payload)
+      // const response = await axios.patch(url, {
+      //   ...payload,
+      //   email: currentUser?.email,
+      //   initialLogin,
+      // });
+      // if (response.data.success) {
+      //   setLogin(true);
+      // } else {
+      //   console.log("An error occurred");
+      // }
+      setLogin(true);
     } catch (error: any) {
-      console.log(inputValue.resetPassword)
+      console.log(inputValue.resetPassword);
       console.error("Error resetting password:", error.response);
     }
   };
@@ -101,7 +103,7 @@ const ForgotPasswordBtn = ({
     } else if (type === "updatepasword" && action === "backToLogin") {
       navigateTo("login");
     } else if (type === "updatepasword" && action === "savepassword") {
-      handleResetPassword(true);
+      await handleResetPassword(true);
     }
   };
 

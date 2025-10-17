@@ -7,7 +7,6 @@ import { Modalize } from "react-native-modalize";
 import FundWalletModal from "@src/screens/modals/fundWallet";
 import PayBillModal from "../bills/PayBillModal";
 
-
 const { width: screenWidth } = Dimensions.get("window");
 
 const Cards = () => {
@@ -30,29 +29,29 @@ const Cards = () => {
             className=" font-semibold text-[28px] text-white
             px-[6%] pt-[4%] mb-[10%]"
           >
-            &#8358;{currentUser?.wallet?.balance.toLocaleString("en-US") ?? 0}
+            &#8358;
+            {currentUser?.wallet?.balance.toLocaleString("en-US") ?? 350600200}
           </Text>
         </View>
         <View className=" flex-row gap-5 px-[9%] pt-[2%]">
-        <CustomModal
+          <CustomModal
             modalTitle="Fund Wallet"
             modalizeRef={walletRef}
-              triggerItem={
-                <Button text="Fund Wallet" />
-              }
-              modalContent={<FundWalletModal close={()=>walletRef.current?.close()}/>}
-            />
-            {bills.length && 
-              <CustomModal
+            triggerItem={<Button text="Fund Wallet" />}
+            modalContent={
+              <FundWalletModal close={() => walletRef.current?.close()} />
+            }
+          />
+          {bills.length && (
+            <CustomModal
               modalTitle="Pay Bills"
               modalizeRef={billRef}
-                triggerItem={
-                  <Button text="Pay Bills" />
-                }
-                modalContent={<PayBillModal close={()=>billRef.current?.close()}/>}
-              />
-            }
-            
+              triggerItem={<Button text="Pay Bills" />}
+              modalContent={
+                <PayBillModal close={() => billRef.current?.close()} />
+              }
+            />
+          )}
         </View>
         <View className=" bg-[#310D05] mt-[5%] rounded-b-2xl">
           <Text
@@ -60,7 +59,8 @@ const Cards = () => {
             py-2
            "
           >
-            Total amount of Due Bills: &#8358;{Number(currentUser?.duesSum || 0).toLocaleString("en-US") ?? 0}
+            Total amount of Due Bills: &#8358;
+            {Number(currentUser?.duesSum || 0).toLocaleString("en-US") ?? 0}
           </Text>
         </View>
       </View>

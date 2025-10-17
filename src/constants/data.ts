@@ -73,15 +73,226 @@ export interface getHelpDataContact {
   title: string;
   iconProvider: IconProvider;
 }
+// --------------------------
+// export interface AlertNotification {
+//   [key: string]: any;
+// }
 
-// export type paymentHistoryProps = {
-//   name: string;
-//   href: keyof RootStackParamList;
-//   price: string;
-//   date: string;
-//   code: string;
-//   time: string;
-// };
+// export interface GeneralNotification {
+//   [key: string]: any;
+// }
+
+export type AlertNotifications = any[];
+export type GeneralNotifications = any[];
+
+export const alertNotificationsDummyData: AlertNotifications = [
+  {
+    title: "Payment Due Alert",
+    description: "Your monthly community dues are pending.",
+    content: "Please complete your ₦5,000 dues payment before October 20 to avoid late fees.",
+    createdAt: "2025-10-15T09:30:00Z",
+  },
+  {
+    title: "Security Notice",
+    description: "Unusual login detected.",
+    content: "We noticed a new login to your account from Lagos. If this wasn’t you, please change your password.",
+    createdAt: "2025-10-12T21:10:00Z",
+  },
+  {
+    title: "Wallet Funding Failed",
+    description: "Your last payment attempt was unsuccessful.",
+    content: "Please retry your wallet funding or contact support if the issue persists.",
+    createdAt: "2025-10-10T17:45:00Z",
+  },
+];
+
+export const generalNotificationsDummyData: GeneralNotifications = [
+  {
+    title: "System Update",
+    description: "We’ve improved performance and fixed minor bugs.",
+    content: "Update your app to the latest version to enjoy smoother access and faster response times.",
+    createdAt: "2025-10-14T11:00:00Z",
+  },
+  {
+    title: "Community Event",
+    description: "Monthly meetup scheduled.",
+    content: "Join us this Friday at 4 PM for our monthly community meetup. Network, learn, and grow together!",
+    createdAt: "2025-10-13T08:15:00Z",
+  },
+  {
+    title: "New Feature Alert",
+    description: "Wallet transaction history is now available.",
+    content: "You can now view all your past payments and transfers under the ‘Wallet’ section.",
+    createdAt: "2025-10-09T10:00:00Z",
+  },
+];
+
+
+
+// --------------------------------?
+
+// ----------------------------------------
+
+export interface AccessLog {
+  id: string;
+  firstName: string;
+  lastName: string;
+  phoneNumber: string;
+  accessCode: string;
+  location: string;
+  accessType: string;
+  security: string | null;
+  frequentVisitor: boolean;
+  status: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export const accessLogs: AccessLog[] = [
+  {
+    id: "1",
+    firstName: "Tunde",
+    lastName: "Adeyemi",
+    phoneNumber: "+2348023456781",
+    accessCode: "ACX-8492",
+    location: "Main Gate",
+    accessType: "Entry",
+    security: "James Okoro",
+    frequentVisitor: true,
+    status: "Granted",
+    createdAt: "2025-10-15T08:34:21.000Z",
+    updatedAt: "2025-10-15T08:34:21.000Z"
+  },
+  {
+    id: "2",
+    firstName: "Grace",
+    lastName: "Okafor",
+    phoneNumber: "+2348061124490",
+    accessCode: "ACX-5518",
+    location: "Lobby",
+    accessType: "Exit",
+    security: "Musa Ibrahim",
+    frequentVisitor: false,
+    status: "Granted",
+    createdAt: "2025-10-15T09:02:44.000Z",
+    updatedAt: "2025-10-15T09:02:44.000Z"
+  },
+  {
+    id: "3",
+    firstName: "Samuel",
+    lastName: "Johnson",
+    phoneNumber: "+2348094457762",
+    accessCode: "ACX-3329",
+    location: "Parking Lot",
+    accessType: "Entry",
+    security: "Bola Adebayo",
+    frequentVisitor: true,
+    status: "Granted",
+    createdAt: "2025-10-14T14:21:09.000Z",
+    updatedAt: "2025-10-14T14:21:09.000Z"
+  },
+  {
+    id: "4",
+    firstName: "Ada",
+    lastName: "Eze",
+    phoneNumber: "+2347012345678",
+    accessCode: "ACX-1294",
+    location: "Side Entrance",
+    accessType: "Entry",
+    security: null,
+    frequentVisitor: false,
+    status: "Pending",
+    createdAt: "2025-10-14T10:18:34.000Z",
+    updatedAt: "2025-10-14T10:18:34.000Z"
+  },
+  {
+    id: "5",
+    firstName: "Emeka",
+    lastName: "Nwosu",
+    phoneNumber: "+2348145678923",
+    accessCode: "ACX-7740",
+    location: "Main Gate",
+    accessType: "Exit",
+    security: "James Okoro",
+    frequentVisitor: true,
+    status: "Granted",
+    createdAt: "2025-10-15T17:43:10.000Z",
+    updatedAt: "2025-10-15T17:43:10.000Z"
+  },
+  {
+    id: "6",
+    firstName: "Fatima",
+    lastName: "Bello",
+    phoneNumber: "+2348156789045",
+    accessCode: "ACX-6538",
+    location: "Reception",
+    accessType: "Entry",
+    security: "Bola Adebayo",
+    frequentVisitor: false,
+    status: "Denied",
+    createdAt: "2025-10-13T11:50:23.000Z",
+    updatedAt: "2025-10-13T11:50:23.000Z"
+  },
+  {
+    id: "7",
+    firstName: "Oluwaseun",
+    lastName: "Ojo",
+    phoneNumber: "+2348091123345",
+    accessCode: "ACX-9921",
+    location: "Parking Lot",
+    accessType: "Exit",
+    security: null,
+    frequentVisitor: false,
+    status: "Granted",
+    createdAt: "2025-10-15T18:20:55.000Z",
+    updatedAt: "2025-10-15T18:20:55.000Z"
+  },
+  {
+    id: "8",
+    firstName: "Chika",
+    lastName: "Umeh",
+    phoneNumber: "+2348167788990",
+    accessCode: "ACX-7712",
+    location: "Lobby",
+    accessType: "Entry",
+    security: "Musa Ibrahim",
+    frequentVisitor: true,
+    status: "Granted",
+    createdAt: "2025-10-15T07:14:11.000Z",
+    updatedAt: "2025-10-15T07:14:11.000Z"
+  },
+  {
+    id: "9",
+    firstName: "Ibrahim",
+    lastName: "Sule",
+    phoneNumber: "+2348023345567",
+    accessCode: "ACX-4210",
+    location: "Main Gate",
+    accessType: "Entry",
+    security: "James Okoro",
+    frequentVisitor: false,
+    status: "Denied",
+    createdAt: "2025-10-14T22:05:48.000Z",
+    updatedAt: "2025-10-14T22:05:48.000Z"
+  },
+  {
+    id: "10",
+    firstName: "Ngozi",
+    lastName: "Chukwu",
+    phoneNumber: "+2348129087654",
+    accessCode: "ACX-2983",
+    location: "Reception",
+    accessType: "Exit",
+    security: "Bola Adebayo",
+    frequentVisitor: true,
+    status: "Granted",
+    createdAt: "2025-10-16T06:30:00.000Z",
+    updatedAt: "2025-10-16T06:30:00.000Z"
+  }
+];
+
+
+// ----------------------------------------
 export type HousingBillsnProps = {
   name: string;
   price: string;
